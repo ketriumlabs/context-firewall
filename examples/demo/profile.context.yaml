@@ -1,0 +1,11 @@
+version: 1
+identity:
+  name: Jane Testperson
+  city: Bengaluru
+preferences:
+  diet: vegetarian
+  seat: window
+health:
+  allergies: [peanuts]
+finance:
+  salary: 120000

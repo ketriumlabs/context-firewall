@@ -1,0 +1,20 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# real user data — never committed, even accidentally. Test fixtures must
+# be obviously fake (see CONTRIBUTING.md) — examples/demo/ is the one
+# deliberate, obviously-fake exception, allowlisted below.
+.context-firewall/
+*.context.yaml
+*.policy.yaml
+log.jsonl
+!examples/demo/*.context.yaml
+!examples/demo/*.policy.yaml
+
+.env
+.env.*
+
+.DS_Store
+Thumbs.db

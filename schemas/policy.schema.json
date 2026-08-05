@@ -1,0 +1,86 @@
+{
+  "$ref": "#/definitions/PolicyFile",
+  "definitions": {
+    "PolicyFile": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "defaults": {
+          "type": "string",
+          "const": "deny"
+        },
+        "discoverable": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "clients": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "tokenHash": {
+                "type": "string",
+                "minLength": 1
+              },
+              "grants": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "namespace": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "access": {
+                      "type": "string",
+                      "const": "read"
+                    },
+                    "decision": {
+                      "type": "string",
+                      "enum": ["allow", "deny"]
+                    },
+                    "expires": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "once"
+                        },
+                        {
+                          "type": "string",
+                          "const": "never"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      ]
+                    },
+                    "grantedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": ["namespace", "access", "decision", "expires", "grantedAt"],
+                  "additionalProperties": false
+                },
+                "default": []
+              }
+            },
+            "required": ["tokenHash"],
+            "additionalProperties": false
+          },
+          "default": {}
+        }
+      },
+      "required": ["version", "defaults"],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
